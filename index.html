@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nick Aquilino | Automations, Tools and Apps</title>
+<meta name="description" content="You bring the idea (or the mess). I build the thing: automations, custom tools, simple apps and websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Inter+Tight:wght@500;600;700&amp;family=Caveat:wght@600&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#FFFFFF}
+h1,h2,h3{font-family:'Inter Tight',Inter,system-ui,sans-serif}
+a{color:#0F172A}a:hover{color:#2563EB}
+.card{background:rgba(255,255,255,.72);border:1px solid rgba(15,23,42,.07);border-radius:22px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 12px 32px rgba(15,23,42,.06)}
+.vig{background:#FFFFFF;border:1px solid rgba(15,23,42,.08);border-radius:14px;box-shadow:0 8px 24px rgba(15,23,42,.08)}
+.num{font-size:14px;color:#8A93A6;font-weight:500}
+.svc{background:linear-gradient(160deg,#FFFFFF 0%,#F3F8FE 100%);border:1px solid rgba(15,23,42,.07);border-radius:24px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 36px rgba(37,99,235,.07)}
+.tag{display:inline-block;background:#EEF4FF;color:#1E3A8A;font-size:12px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;padding:7px 11px;border-radius:7px}
+.hand{font-family:'Caveat',cursive}
+.svc{transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.svc:hover,.js .rv.in.svc:hover{transform:translateY(-5px);box-shadow:0 1px 2px rgba(15,23,42,.04),0 22px 48px rgba(37,99,235,.14)}
+.svc svg{transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.svc:hover svg{transform:scale(1.04)}
+.svc svg path[stroke-dasharray]{animation:dash 1.4s linear infinite}
+.svc svg g{transform-box:fill-box}
+.m-hub{animation:bob 3s ease-in-out infinite}
+.m-chk path{stroke-dasharray:30;animation:draw 3s ease-in-out infinite}
+.m-tile{animation:dim 2.8s ease-in-out infinite}
+.m-ping{transform-origin:center;animation:ping 1.8s ease-out infinite}
+.m-back{animation:drift 5s ease-in-out infinite}
+.m-sat{animation:dim 1.8s ease-in-out infinite}
+.m-bar{transform-origin:50% 100%;animation:grow 2.4s ease-in-out infinite}
+.m-phone{animation:bob 4s ease-in-out infinite}
+.m-bub{transform-origin:0% 100%;animation:talk 3.6s ease-in-out infinite}
+.m-screen{animation:dim 2.4s ease-in-out infinite}
+.m-shield{transform-origin:center;animation:shield 2.8s ease-in-out infinite}
+.m-pkt{animation:fly 2.8s ease-in-out infinite}
+.m-pg{animation:fan 4s ease-in-out infinite}
+.m-ch{animation:hop 2.1s ease-in-out infinite}
+.m-row{animation:slidein 3.2s ease-in-out infinite}
+.m-pop{transform-origin:center;animation:popin 3.2s ease-in-out infinite}
+@keyframes dash{to{stroke-dashoffset:-18}}
+@keyframes bob{50%{translate:0 -9px}}
+@keyframes draw{0%{stroke-dashoffset:30}35%,80%{stroke-dashoffset:0}100%{stroke-dashoffset:-30}}
+@keyframes dim{0%,100%{opacity:1}50%{opacity:.35}}
+@keyframes ping{0%{scale:1;opacity:1}70%{scale:2.2;opacity:0}100%{scale:1;opacity:0}}
+@keyframes drift{50%{translate:-6px 3px}}
+@keyframes grow{0%,100%{scale:1 .4}50%{scale:1 1}}
+@keyframes talk{0%,8%{scale:.5;opacity:0}22%,82%{scale:1;opacity:1}100%{scale:1;opacity:0}}
+@keyframes shield{0%,100%{scale:1;filter:none}50%{scale:1.1;filter:drop-shadow(0 0 8px rgba(34,211,238,.8))}}
+@keyframes fly{0%{translate:-95px 30px;opacity:0}15%{opacity:1}50%{translate:0 -4px}85%{opacity:1}100%{translate:90px 30px;opacity:0}}
+@keyframes fan{50%{translate:var(--dx) calc(var(--dx) * .5)}}
+@keyframes hop{0%,50%,100%{translate:0 0}25%{translate:0 -10px}}
+@keyframes slidein{0%,10%{translate:-14px 7px;opacity:0}30%,85%{translate:0 0;opacity:1}100%{opacity:0}}
+@keyframes popin{0%,55%{scale:0;opacity:0}70%{scale:1.25;opacity:1}80%,95%{scale:1;opacity:1}100%{scale:0;opacity:0}}
+.js .rv{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.js .rv.in{opacity:1;transform:none}
+.stk-w{position:relative;animation:sway 7s ease-in-out infinite}
+.stk-w::before,.stk-w::after{content:"";position:absolute;z-index:-1;bottom:12px;width:46%;height:26%}
+.stk-w::after{right:10px;box-shadow:0 18px 14px rgba(15,23,42,.28);transform:rotate(5deg) skewX(12deg)}
+.stk-w::before{left:10px;box-shadow:0 12px 12px rgba(15,23,42,.14);transform:rotate(-3deg) skewX(-8deg)}
+.sticky{position:relative;background:linear-gradient(180deg,rgba(150,110,0,.10) 0,rgba(150,110,0,0) 15%),url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='140' height='140'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .4  0 0 0 0 .3  0 0 0 0 0  0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),linear-gradient(160deg,#FFF8B8 0%,#FEEF82 50%,#FBE05C 100%);border-radius:2px 2px 40px 2px/2px 2px 7px 2px;box-shadow:0 1px 1px rgba(15,23,42,.10),0 3px 6px rgba(15,23,42,.06),inset 0 -14px 20px -14px rgba(170,120,0,.35)}
+.sticky::after{content:"";position:absolute;right:0;bottom:0;width:46px;height:14px;border-bottom-right-radius:40px 7px;background:linear-gradient(172deg,rgba(255,255,255,0) 35%,rgba(255,255,255,.6) 100%)}
+@keyframes sway{0%,100%{rotate:0deg}50%{rotate:1.4deg}}
+.nap-card{position:relative;flex-direction:row!important;align-items:center;gap:18px!important}
+.nap-card .nap-txt{flex:1 1 auto;min-width:0}
+.napkin{position:relative;z-index:2;flex:0 0 240px;height:190px;margin:0 -14px 0 0;translate:0 -26px;transform:rotate(4deg);animation:sway 7s ease-in-out infinite;filter:drop-shadow(0 14px 16px rgba(15,23,42,.16)) drop-shadow(0 2px 3px rgba(15,23,42,.08))}
+.napkin .hand{position:absolute;left:34px;right:30px;top:52px;font-size:24px;line-height:1.12;color:#1E3A8A;transform:rotate(-4deg)}
+@media (max-width:700px){.nap-card{flex-direction:column-reverse!important;align-items:stretch}.napkin{flex:0 0 auto;width:220px;height:174px;margin:-30px -8px 0 auto;translate:none}.napkin .hand{font-size:22px;top:46px;left:30px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.js .rv{opacity:1;transform:none}}
+</style>
+<style>html{scroll-behavior:smooth}@media (max-width:700px){.topnav{display:none!important}h1{font-size:40px!important}h2{font-size:32px!important}}</style>
+<link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
+<script src="https://assets.calendly.com/assets/external/widget.js" async></script>
+<script>
+document.documentElement.classList.add('js');
+addEventListener('DOMContentLoaded',function(){var els=document.querySelectorAll('.svc,.card');if(!('IntersectionObserver' in window)){return els.forEach(function(e){e.classList.add('in')})}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var d=[].indexOf.call(e.target.parentNode.children,e.target)%3;e.target.style.transitionDelay=(d*90)+'ms';e.target.classList.add('in');setTimeout(function(){e.target.style.transitionDelay=''},900);io.unobserve(e.target)}})},{threshold:.12});
+els.forEach(function(e){e.classList.add('rv');io.observe(e)})});
+</script>
+</head>
+<body>
+<div style="font-family: Inter, system-ui, sans-serif; color: #0F172A; width: 100%; background: #FFFFFF">
+
+<div style="background: linear-gradient(180deg, #8CC8F4 0%, #BFDDF3 26%, #F6E3D3 58%, #FFFFFF 100%)">
+<header style="max-width: 1200px; margin: 0 auto; padding: 20px 32px; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between">
+<div style="display: flex; align-items: center; gap: 10px"><div style="width: 30px; height: 30px; border-radius: 9px; background: linear-gradient(135deg, #3B82F6, #22D3EE); display: flex; align-items: center; justify-content: center; color: #FFFFFF; font-weight: 700; font-size: 14px">N</div><span style="font-family: 'Inter Tight', sans-serif; font-size: 19px; font-weight: 600">Nick Aquilino</span></div>
+<nav class="topnav" style="display: flex; flex-wrap: wrap; gap: 26px; font-size: 15px; font-weight: 500"><a href="#services" style="text-decoration: none; color: #1E293B">What I build</a><a href="#work" style="text-decoration: none; color: #1E293B">Work</a><a href="#about" style="text-decoration: none; color: #1E293B">About</a><a href="#contact" style="text-decoration: none; color: #1E293B">Contact</a></nav>
+<a href="https://calendly.com/ncaquilino/free-review" target="_blank" rel="noopener" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/ncaquilino/free-review?hide_gdpr_banner=1&amp;primary_color=2563eb'});return false;}" style="text-decoration: none; background: #0F172A; color: #FFFFFF; padding: 11px 20px; border-radius: 999px; font-size: 15px; font-weight: 600">Book a chat</a>
+</header>
+
+<section style="max-width: 1200px; margin: 0 auto; padding: 72px 32px 40px; text-align: center; display: flex; flex-direction: column; align-items: center">
+<div style="display: inline-flex; align-items: center; gap: 8px; background: rgba(255,255,255,.6); border: 1px solid rgba(255,255,255,.8); padding: 8px 14px; border-radius: 999px; font-size: 14px; color: #334155; margin-bottom: 28px"><span style="width: 7px; height: 7px; border-radius: 50%; background: #22C55E"></span>Automations · Tools · Apps · Websites</div>
+<h1 style="margin: 0 0 22px; font-size: 68px; line-height: 1.04; font-weight: 600; letter-spacing: -0.035em; max-width: 940px">You bring the idea<br>(or the mess). <span style="background: linear-gradient(90deg, #2563EB, #06B6D4); -webkit-background-clip: text; background-clip: text; color: transparent">I build the thing.</span></h1>
+<p style="margin: 0 0 34px; font-size: 20px; line-height: 1.55; color: #475569; max-width: 660px">Automations, custom tools, simple apps and websites that actually work, built by someone who kept live systems running for 20 years.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center"><a href="https://calendly.com/ncaquilino/free-review" target="_blank" rel="noopener" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/ncaquilino/free-review?hide_gdpr_banner=1&amp;primary_color=2563eb'});return false;}" style="text-decoration: none; background: linear-gradient(180deg, #4F8EF7, #2563EB); color: #FFFFFF; padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px; box-shadow: 0 8px 20px rgba(37,99,235,.35)">Book a free 20-minute chat</a><a href="#services" style="text-decoration: none; background: rgba(255,255,255,.85); padding: 15px 26px; border-radius: 999px; font-weight: 600; font-size: 16px">See what I build</a></div>
+</section>
+
+<section style="max-width: 1100px; margin: 0 auto; padding: 24px 32px 88px; display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: center">
+<div class="stk-w" style="flex: 0 1 250px; transform: rotate(-3deg)"><div class="sticky" style="padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 8px">
+<span class="hand" style="font-size: 30px; line-height: 1.1; color: #713F12">idea:</span>
+<span class="hand" style="font-size: 26px; line-height: 1.15; color: #422006">let customers book &amp; pay online, and stop texting me at midnight</span>
+</div></div>
+<svg width="70" height="34" viewBox="0 0 70 34" fill="none" aria-hidden="true"><path d="M2 22C18 6 40 4 62 16" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="5 6"></path><path d="M54 8l10 8-12 5" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+<div style="flex: 1 1 520px; max-width: 640px; background: rgba(255,255,255,.8); border: 1px solid rgba(255,255,255,.9); border-radius: 20px; box-shadow: 0 30px 80px rgba(15,23,42,.14); overflow: hidden">
+<div style="display: flex; align-items: center; gap: 8px; padding: 12px 16px; border-bottom: 1px solid rgba(15,23,42,.06)"><span style="width: 10px; height: 10px; border-radius: 50%; background: #FF5F57"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #FEBC2E"></span><span style="width: 10px; height: 10px; border-radius: 50%; background: #28C840"></span><span style="flex: 1; margin-left: 12px; background: rgba(15,23,42,.05); border-radius: 8px; padding: 6px 12px; font-size: 12px; color: #64748B">yourbusiness.com/book</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 14px; padding: 18px; font-size: 13px; background: rgba(248,250,252,.6)">
+<div class="vig" style="flex: 1 1 220px; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+<span style="font-weight: 600">Pick a time</span>
+<div style="display: flex; gap: 6px; flex-wrap: wrap"><span style="padding: 6px 10px; border-radius: 8px; background: #F1F5F9">Tue 10:00</span><span style="padding: 6px 10px; border-radius: 8px; background: #2563EB; color: #FFFFFF">Tue 1:30</span><span style="padding: 6px 10px; border-radius: 8px; background: #F1F5F9">Wed 9:00</span><span style="padding: 6px 10px; border-radius: 8px; background: #F1F5F9">Thu 4:00</span></div>
+<div style="display: flex; justify-content: space-between; padding-top: 8px; border-top: 1px solid #F1F5F9"><span>Deposit</span><span style="font-weight: 600">$50.00</span></div>
+<span style="text-align: center; background: #0F172A; color: #FFFFFF; padding: 9px; border-radius: 10px; font-weight: 600">Book &amp; pay</span>
+</div>
+<div style="flex: 1 1 200px; display: flex; flex-direction: column; gap: 10px">
+<div class="vig" style="padding: 14px"><div style="font-size: 11px; color: #64748B">Bookings this week</div><div style="display: flex; align-items: flex-end; justify-content: space-between; margin-top: 6px"><span style="font-size: 26px; font-weight: 600">23</span><svg width="70" height="28" viewBox="0 0 70 28" fill="none" aria-hidden="true"><path d="M2 24 14 20 26 21 38 13 50 15 62 6 68 4" stroke="#3B82F6" stroke-width="2" stroke-linecap="round"></path></svg></div></div>
+<div class="vig" style="padding: 12px 14px; display: flex; justify-content: space-between; align-items: center"><span>Reminder texts</span><span style="font-size: 11px; color: #16A34A; background: #DCFCE7; padding: 3px 8px; border-radius: 999px">Automatic</span></div>
+<div class="vig" style="padding: 12px 14px; display: flex; justify-content: space-between; align-items: center"><span>Midnight texts to you</span><span style="font-weight: 600; color: #16A34A">0</span></div>
+</div>
+</div>
+</div>
+<p style="flex: 1 1 100%; margin: 4px 0 0; text-align: center; font-size: 12px; color: #94A3B8">Example build with sample data</p>
+</section>
+</div>
+
+<section style="border-top: 1px solid #EEF2F7; border-bottom: 1px solid #EEF2F7">
+<div style="max-width: 1200px; margin: 0 auto; padding: 26px 32px; display: flex; flex-wrap: wrap; gap: 14px 36px; justify-content: center; align-items: center; font-size: 17px; font-weight: 600; color: #94A3B8"><span style="font-size: 13px; font-weight: 500">Fluent in</span><span>Microsoft 365</span><span>Power Automate</span><span>SharePoint</span><span>Google Workspace</span><span>Zapier</span><span>Make</span><span>Supabase</span><span>Vercel</span><span>Squarespace</span></div>
+</section>
+
+<section id="services" style="max-width: 1200px; margin: 0 auto; padding: 90px 32px 60px">
+<h2 style="margin: 0 0 14px; font-size: 48px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em">What I build</h2>
+<p style="margin: 0 0 44px; font-size: 18px; line-height: 1.55; color: #475569; max-width: 680px">Microsoft 365 is my home turf. When Zapier, Make or a custom app is the better fit, I use that instead.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 18px"><div class="svc" style="flex: 1 1 300px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Workflow automation</h3>
+<div style="width: 100%; max-width: 380px; margin: 0 auto"><svg viewBox="0 0 400 230" style="width: 100%; height: auto; display: block" fill="none" aria-hidden="true"><defs>
+<linearGradient id="wft" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#DBEAFE"></stop></linearGradient>
+<linearGradient id="wfl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDBFE"></stop><stop offset="1" stop-color="#93C5FD"></stop></linearGradient>
+<linearGradient id="wfr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"></stop><stop offset="1" stop-color="#BAE6FD"></stop></linearGradient>
+<linearGradient id="wfa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"></stop><stop offset="1" stop-color="#22D3EE"></stop></linearGradient>
+<linearGradient id="wfal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB"></stop><stop offset="1" stop-color="#1D4ED8"></stop></linearGradient>
+<linearGradient id="wfar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0EA5E9"></stop><stop offset="1" stop-color="#0284C7"></stop></linearGradient>
+<linearGradient id="wfpt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7ED"></stop><stop offset="1" stop-color="#FED7AA"></stop></linearGradient>
+<linearGradient id="wfpl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDBA74"></stop><stop offset="1" stop-color="#FB923C"></stop></linearGradient>
+<linearGradient id="wfpr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FED7AA"></stop><stop offset="1" stop-color="#FDBA74"></stop></linearGradient>
+<linearGradient id="wfp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EFF6FF"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+<linearGradient id="wfpp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFEDD5"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+</defs><polygon points="200.0,41.5 370.0,135.0 200.0,228.5 30.0,135.0" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="4 5"></polygon><polygon points="68.0,125.0 110.0,148.1 110.0,160.1 68.0,137.0" fill="url(#wfl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="110.0,148.1 152.0,125.0 152.0,137.0 110.0,160.1" fill="url(#wfr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="110.0,101.9 152.0,125.0 110.0,148.1 68.0,125.0" fill="url(#wft)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="248.0,125.0 290.0,148.1 290.0,160.1 248.0,137.0" fill="url(#wfpl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="290.0,148.1 332.0,125.0 332.0,137.0 290.0,160.1" fill="url(#wfpr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="290.0,101.9 332.0,125.0 290.0,148.1 248.0,125.0" fill="url(#wfpt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="158.0,165.0 200.0,188.1 200.0,200.1 158.0,177.0" fill="url(#wfl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="200.0,188.1 242.0,165.0 242.0,177.0 200.0,200.1" fill="url(#wfr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="200.0,141.9 242.0,165.0 200.0,188.1 158.0,165.0" fill="url(#wft)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><path d="M128 110 C150 80 165 75 182 80" stroke="#3B82F6" stroke-width="1.8" stroke-dasharray="5 5" fill="none" stroke-linecap="round"></path><path d="M222 88 C250 90 265 100 275 112" stroke="#3B82F6" stroke-width="1.8" stroke-dasharray="5 5" fill="none" stroke-linecap="round"></path><path d="M272 140 C255 165 240 172 222 168" stroke="#F97316" stroke-width="1.8" stroke-dasharray="5 5" fill="none" stroke-linecap="round"></path><g class="m-hub"><polygon points="158.0,85.0 200.0,108.1 200.0,120.1 158.0,97.0" fill="url(#wfal)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="200.0,108.1 242.0,85.0 242.0,97.0 200.0,120.1" fill="url(#wfar)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="200.0,61.9 242.0,85.0 200.0,108.1 158.0,85.0" fill="url(#wfa)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><path d="M196 70 l-6 12 h8 l-4 10" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="m-chk"><path d="M100 120 l8 4 l12 -8" stroke="#2563EB" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="m-chk" style="animation-delay:-1.5s"><path d="M281 124 l7 4 l11 -7" stroke="#EA580C" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">Approvals and reminders that route themselves, and the apps you already pay for finally talking to each other.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto"><span class="tag">Power Automate</span><span class="tag">Zapier</span><span class="tag">Make</span><span class="tag">Shopify</span><span class="tag">QuickBooks</span></div>
+</div><div class="svc" style="flex: 1 1 300px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Custom tools &amp; apps</h3>
+<div style="width: 100%; max-width: 380px; margin: 0 auto"><svg viewBox="0 0 400 230" style="width: 100%; height: auto; display: block" fill="none" aria-hidden="true"><defs>
+<linearGradient id="apt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#DBEAFE"></stop></linearGradient>
+<linearGradient id="apl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDBFE"></stop><stop offset="1" stop-color="#93C5FD"></stop></linearGradient>
+<linearGradient id="apr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"></stop><stop offset="1" stop-color="#BAE6FD"></stop></linearGradient>
+<linearGradient id="apa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"></stop><stop offset="1" stop-color="#22D3EE"></stop></linearGradient>
+<linearGradient id="apal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB"></stop><stop offset="1" stop-color="#1D4ED8"></stop></linearGradient>
+<linearGradient id="apar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0EA5E9"></stop><stop offset="1" stop-color="#0284C7"></stop></linearGradient>
+<linearGradient id="appt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7ED"></stop><stop offset="1" stop-color="#FED7AA"></stop></linearGradient>
+<linearGradient id="appl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDBA74"></stop><stop offset="1" stop-color="#FB923C"></stop></linearGradient>
+<linearGradient id="appr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FED7AA"></stop><stop offset="1" stop-color="#FDBA74"></stop></linearGradient>
+<linearGradient id="app" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EFF6FF"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+<linearGradient id="appp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFEDD5"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+</defs><polygon points="200.0,84.2 365.0,175.0 200.0,265.8 35.0,175.0" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="4 5"></polygon><polygon points="90.0,205.0 240.0,122.5 240.0,17.5 90.0,100.0" fill="url(#app)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon><g class="m-bar" style="animation-delay:0.0s"><polygon points="105.0,184.2 120.0,175.9 120.0,150.2 105.0,158.4" fill="#BFDBFE" opacity="1"></polygon></g><g class="m-bar" style="animation-delay:-0.4s"><polygon points="129.0,171.0 144.0,162.7 144.0,122.3 129.0,130.5" fill="#BFDBFE" opacity="1"></polygon></g><g class="m-bar" style="animation-delay:-0.8s"><polygon points="153.0,157.8 168.0,149.5 168.0,116.4 153.0,124.7" fill="#BFDBFE" opacity="1"></polygon></g><g class="m-bar" style="animation-delay:-1.2000000000000002s"><polygon points="177.0,144.6 192.0,136.3 192.0,81.2 177.0,89.4" fill="url(#apa)" opacity="1"></polygon></g><g class="m-bar" style="animation-delay:-1.6s"><polygon points="201.0,131.3 216.0,123.1 216.0,77.5 201.0,85.8" fill="#BFDBFE" opacity="1"></polygon></g><polygon points="102.0,108.1 180.0,65.2 180.0,56.8 102.0,99.7" fill="#DBEAFE" opacity="1"></polygon><g class="m-phone"><polygon points="262.0,205.0 320.0,173.1 320.0,61.1 262.0,93.0" fill="url(#appp)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon><polygon points="270.7,121.8 311.3,99.5 311.3,79.3 270.7,101.7" fill="#FDBA74" opacity="1"></polygon><polygon points="270.7,149.8 311.3,127.5 311.3,108.4 270.7,130.8" fill="#FED7AA" opacity="1"></polygon><polygon points="270.7,177.8 311.3,155.5 311.3,136.4 270.7,158.8" fill="#FFEDD5" opacity="1"></polygon></g><path d="M245 120 C255 100 265 98 275 102" stroke="#3B82F6" stroke-width="1.8" stroke-dasharray="5 5" fill="none" stroke-linecap="round"></path></svg></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">Trackers, dashboards that replace spreadsheet chaos, and first versions of your idea, in Power Apps or as a web app.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto"><span class="tag">Power Apps</span><span class="tag">Microsoft Lists</span><span class="tag">Supabase</span><span class="tag">Vercel</span><span class="tag">Dashboards</span><span class="tag">Excel cleanup</span></div>
+</div><div class="svc" style="flex: 1 1 300px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Microsoft 365 setup &amp; migrations</h3>
+<div style="width: 100%; max-width: 380px; margin: 0 auto"><svg viewBox="0 0 400 230" style="width: 100%; height: auto; display: block" fill="none" aria-hidden="true"><defs>
+<linearGradient id="mgt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#DBEAFE"></stop></linearGradient>
+<linearGradient id="mgl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDBFE"></stop><stop offset="1" stop-color="#93C5FD"></stop></linearGradient>
+<linearGradient id="mgr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"></stop><stop offset="1" stop-color="#BAE6FD"></stop></linearGradient>
+<linearGradient id="mga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"></stop><stop offset="1" stop-color="#22D3EE"></stop></linearGradient>
+<linearGradient id="mgal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB"></stop><stop offset="1" stop-color="#1D4ED8"></stop></linearGradient>
+<linearGradient id="mgar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0EA5E9"></stop><stop offset="1" stop-color="#0284C7"></stop></linearGradient>
+<linearGradient id="mgpt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7ED"></stop><stop offset="1" stop-color="#FED7AA"></stop></linearGradient>
+<linearGradient id="mgpl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDBA74"></stop><stop offset="1" stop-color="#FB923C"></stop></linearGradient>
+<linearGradient id="mgpr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FED7AA"></stop><stop offset="1" stop-color="#FDBA74"></stop></linearGradient>
+<linearGradient id="mgp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EFF6FF"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+<linearGradient id="mgpp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFEDD5"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+</defs><polygon points="110.0,108.8 185.0,150.0 110.0,191.2 35.0,150.0" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="4 5"></polygon><polygon points="295.0,88.8 370.0,130.0 295.0,171.2 220.0,130.0" fill="none" stroke="#93C5FD" stroke-width="1.2" ></polygon><polygon points="62.0,150.0 110.0,176.4 110.0,184.4 62.0,158.0" fill="url(#mgl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="110.0,176.4 158.0,150.0 158.0,158.0 110.0,184.4" fill="url(#mgr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="110.0,123.6 158.0,150.0 110.0,176.4 62.0,150.0" fill="url(#mgt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="62.0,136.0 110.0,162.4 110.0,170.4 62.0,144.0" fill="url(#mgl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="110.0,162.4 158.0,136.0 158.0,144.0 110.0,170.4" fill="url(#mgr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="110.0,109.6 158.0,136.0 110.0,162.4 62.0,136.0" fill="url(#mgt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="62.0,122.0 110.0,148.4 110.0,156.4 62.0,130.0" fill="url(#mgpl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="110.0,148.4 158.0,122.0 158.0,130.0 110.0,156.4" fill="url(#mgpr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="110.0,95.6 158.0,122.0 110.0,148.4 62.0,122.0" fill="url(#mgpt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="247.0,130.0 295.0,156.4 295.0,164.4 247.0,138.0" fill="url(#mgl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="295.0,156.4 343.0,130.0 343.0,138.0 295.0,164.4" fill="url(#mgr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="295.0,103.6 343.0,130.0 295.0,156.4 247.0,130.0" fill="url(#mgt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="247.0,116.0 295.0,142.4 295.0,150.4 247.0,124.0" fill="url(#mgl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="295.0,142.4 343.0,116.0 343.0,124.0 295.0,150.4" fill="url(#mgr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="295.0,89.6 343.0,116.0 295.0,142.4 247.0,116.0" fill="url(#mgt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="247.0,102.0 295.0,128.4 295.0,136.4 247.0,110.0" fill="url(#mgal)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="295.0,128.4 343.0,102.0 343.0,110.0 295.0,136.4" fill="url(#mgar)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="295.0,75.6 343.0,102.0 295.0,128.4 247.0,102.0" fill="url(#mga)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><path d="M150 105 C175 80 230 70 258 92" stroke="#F97316" stroke-width="1.8" stroke-dasharray="5 5" fill="none" stroke-linecap="round"></path><path d="M250 84 l10 9 l-13 3" stroke="#F97316" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"></path><g class="m-pkt"><polygon points="187.0,72.0 203.0,80.8 203.0,86.8 187.0,78.0" fill="url(#mgpl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="203.0,80.8 219.0,72.0 219.0,78.0 203.0,86.8" fill="url(#mgpr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="203.0,63.2 219.0,72.0 203.0,80.8 187.0,72.0" fill="url(#mgpt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon></g></svg></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">Business email that lands in inboxes, files people can actually find (and only the right people can open), bookable meeting rooms, and smooth moves off Google Workspace.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto"><span class="tag">Exchange Online</span><span class="tag">Shared inboxes</span><span class="tag">SharePoint permissions</span><span class="tag">Room booking</span><span class="tag">Google Workspace</span></div>
+</div></div><div style="display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 18px"><div class="svc" style="flex: 1 1 300px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Websites</h3>
+<div style="width: 100%; max-width: 380px; margin: 0 auto"><svg viewBox="0 0 400 230" style="width: 100%; height: auto; display: block" fill="none" aria-hidden="true"><defs>
+<linearGradient id="wst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#DBEAFE"></stop></linearGradient>
+<linearGradient id="wsl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDBFE"></stop><stop offset="1" stop-color="#93C5FD"></stop></linearGradient>
+<linearGradient id="wsr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"></stop><stop offset="1" stop-color="#BAE6FD"></stop></linearGradient>
+<linearGradient id="wsa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"></stop><stop offset="1" stop-color="#22D3EE"></stop></linearGradient>
+<linearGradient id="wsal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB"></stop><stop offset="1" stop-color="#1D4ED8"></stop></linearGradient>
+<linearGradient id="wsar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0EA5E9"></stop><stop offset="1" stop-color="#0284C7"></stop></linearGradient>
+<linearGradient id="wspt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7ED"></stop><stop offset="1" stop-color="#FED7AA"></stop></linearGradient>
+<linearGradient id="wspl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDBA74"></stop><stop offset="1" stop-color="#FB923C"></stop></linearGradient>
+<linearGradient id="wspr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FED7AA"></stop><stop offset="1" stop-color="#FDBA74"></stop></linearGradient>
+<linearGradient id="wsp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EFF6FF"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+<linearGradient id="wspp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFEDD5"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+</defs><polygon points="205.0,89.2 370.0,180.0 205.0,270.8 40.0,180.0" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="4 5"></polygon><g class="m-pg" style="--dx:-21px"><polygon points="110.0,205.0 220.0,144.5 220.0,44.5 110.0,105.0" fill="url(#wsp)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon></g><g class="m-pg" style="--dx:-14px"><polygon points="144.0,199.0 254.0,138.5 254.0,38.5 144.0,99.0" fill="url(#wsp)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon></g><g class="m-pg" style="--dx:-7px"><polygon points="178.0,193.0 288.0,132.5 288.0,32.5 178.0,93.0" fill="url(#wsp)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon></g><g class="m-pg" style="--dx:0px"><polygon points="212.0,187.0 322.0,126.5 322.0,26.5 212.0,87.0" fill="url(#wspp)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon><polygon points="218.6,103.4 315.4,50.1 315.4,36.1 218.6,89.4" fill="url(#wsa)" opacity="1"></polygon><polygon points="218.6,141.4 315.4,88.1 315.4,58.1 218.6,111.4" fill="#FED7AA" opacity="1"></polygon><polygon points="218.6,173.4 261.5,149.8 261.5,125.8 218.6,149.4" fill="#DBEAFE" opacity="1"></polygon><polygon points="272.5,143.7 315.4,120.1 315.4,96.1 272.5,119.7" fill="#E0F2FE" opacity="1"></polygon></g></svg></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">Clean, modern sites with booking and forms that you can update yourself.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto"><span class="tag">Squarespace</span><span class="tag">Booking</span><span class="tag">Forms</span><span class="tag">SEO basics</span></div>
+</div><div class="svc" style="flex: 1 1 300px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Intranets &amp; employee portals</h3>
+<div style="width: 100%; max-width: 380px; margin: 0 auto"><svg viewBox="0 0 400 230" style="width: 100%; height: auto; display: block" fill="none" aria-hidden="true"><defs>
+<linearGradient id="int" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#DBEAFE"></stop></linearGradient>
+<linearGradient id="inl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDBFE"></stop><stop offset="1" stop-color="#93C5FD"></stop></linearGradient>
+<linearGradient id="inr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"></stop><stop offset="1" stop-color="#BAE6FD"></stop></linearGradient>
+<linearGradient id="ina" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"></stop><stop offset="1" stop-color="#22D3EE"></stop></linearGradient>
+<linearGradient id="inal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB"></stop><stop offset="1" stop-color="#1D4ED8"></stop></linearGradient>
+<linearGradient id="inar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0EA5E9"></stop><stop offset="1" stop-color="#0284C7"></stop></linearGradient>
+<linearGradient id="inpt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7ED"></stop><stop offset="1" stop-color="#FED7AA"></stop></linearGradient>
+<linearGradient id="inpl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDBA74"></stop><stop offset="1" stop-color="#FB923C"></stop></linearGradient>
+<linearGradient id="inpr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FED7AA"></stop><stop offset="1" stop-color="#FDBA74"></stop></linearGradient>
+<linearGradient id="inp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EFF6FF"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+<linearGradient id="inpp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFEDD5"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+</defs><polygon points="205.0,92.0 365.0,180.0 205.0,268.0 45.0,180.0" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="4 5"></polygon><g class="m-back"><polygon points="98.0,180.0 228.0,108.5 228.0,18.5 98.0,90.0" fill="url(#inp)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon></g><polygon points="140.0,205.0 290.0,122.5 290.0,17.5 140.0,100.0" fill="url(#inp)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon><polygon points="149.0,118.2 281.0,45.5 281.0,28.8 149.0,101.4" fill="url(#ina)" opacity="1"></polygon><g class="m-tile" style="animation-delay:0.0s"><polygon points="149.0,149.7 185.0,129.8 185.0,104.7 149.0,124.5" fill="#BFDBFE" opacity="1"></polygon></g><g class="m-tile" style="animation-delay:0.35s"><polygon points="194.0,124.9 233.0,103.4 233.0,78.2 194.0,99.7" fill="#BAE6FD" opacity="1"></polygon></g><g class="m-tile" style="animation-delay:0.7s"><polygon points="242.0,98.5 281.0,77.0 281.0,51.8 242.0,73.3" fill="#FED7AA" opacity="1"></polygon></g><g class="m-tile" style="animation-delay:1.0499999999999998s"><polygon points="149.0,189.6 230.0,145.0 230.0,113.5 149.0,158.1" fill="#DBEAFE" opacity="1"></polygon></g><g class="m-tile" style="animation-delay:1.4s"><polygon points="239.0,140.1 281.0,116.9 281.0,85.4 239.0,108.6" fill="#E0F2FE" opacity="1"></polygon></g><path d="M300.0 150.0 L320.0 140.0" stroke="#F97316" stroke-width="1.6" stroke-dasharray="3 4" stroke-linecap="round" fill="none"></path><g class="m-ping"><circle cx="320.0" cy="140.0" r="4" fill="#F97316"></circle></g></svg></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">A branded SharePoint home for news, HR, policies, forms and a live directory. No extra licences.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto"><span class="tag">SharePoint</span><span class="tag">Teams</span><span class="tag">Microsoft Forms</span><span class="tag">Lists</span></div>
+</div><div class="svc" style="flex: 1 1 300px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Chatbots &amp; assistants</h3>
+<div style="width: 100%; max-width: 380px; margin: 0 auto"><svg viewBox="0 0 400 230" style="width: 100%; height: auto; display: block" fill="none" aria-hidden="true"><defs>
+<linearGradient id="cbt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#DBEAFE"></stop></linearGradient>
+<linearGradient id="cbl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDBFE"></stop><stop offset="1" stop-color="#93C5FD"></stop></linearGradient>
+<linearGradient id="cbr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"></stop><stop offset="1" stop-color="#BAE6FD"></stop></linearGradient>
+<linearGradient id="cba" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"></stop><stop offset="1" stop-color="#22D3EE"></stop></linearGradient>
+<linearGradient id="cbal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB"></stop><stop offset="1" stop-color="#1D4ED8"></stop></linearGradient>
+<linearGradient id="cbar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0EA5E9"></stop><stop offset="1" stop-color="#0284C7"></stop></linearGradient>
+<linearGradient id="cbpt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7ED"></stop><stop offset="1" stop-color="#FED7AA"></stop></linearGradient>
+<linearGradient id="cbpl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDBA74"></stop><stop offset="1" stop-color="#FB923C"></stop></linearGradient>
+<linearGradient id="cbpr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FED7AA"></stop><stop offset="1" stop-color="#FDBA74"></stop></linearGradient>
+<linearGradient id="cbp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EFF6FF"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+<linearGradient id="cbpp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFEDD5"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+</defs><polygon points="200.0,82.0 360.0,170.0 200.0,258.0 40.0,170.0" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="4 5"></polygon><polygon points="80.0,165.0 120.0,187.0 120.0,193.0 80.0,171.0" fill="url(#cbl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="120.0,187.0 160.0,165.0 160.0,171.0 120.0,193.0" fill="url(#cbr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="120.0,143.0 160.0,165.0 120.0,187.0 80.0,165.0" fill="url(#cbt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="80.0,153.0 120.0,175.0 120.0,181.0 80.0,159.0" fill="url(#cbl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="120.0,175.0 160.0,153.0 160.0,159.0 120.0,181.0" fill="url(#cbr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="120.0,131.0 160.0,153.0 120.0,175.0 80.0,153.0" fill="url(#cbt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="80.0,141.0 120.0,163.0 120.0,169.0 80.0,147.0" fill="url(#cbpl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="120.0,163.0 160.0,141.0 160.0,147.0 120.0,169.0" fill="url(#cbpr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="120.0,119.0 160.0,141.0 120.0,163.0 80.0,141.0" fill="url(#cbpt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><path d="M160.0 140.0 L190.0 128.0" stroke="#3B82F6" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" fill="none"></path><g class="m-bub"><polygon points="190.0,150.0 310.0,84.0 310.0,20.0 190.0,86.0" fill="url(#cbp)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon><polygon points="199.6,109.5 286.0,62.0 286.0,49.2 199.6,96.7" fill="#BFDBFE" opacity="1"></polygon><polygon points="199.6,131.9 262.0,97.6 262.0,84.8 199.6,119.1" fill="#DBEAFE" opacity="1"></polygon></g><g class="m-bub" style="animation-delay:.6s"><polygon points="240.0,128.0 345.0,70.2 345.0,20.2 240.0,78.0" fill="url(#cba)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon><polygon points="248.4,98.4 329.2,53.9 329.2,43.9 248.4,88.4" fill="#FFFFFF" opacity="0.85"></polygon><polygon points="248.4,113.4 297.8,86.2 297.8,77.2 248.4,104.4" fill="#FFFFFF" opacity="0.7"></polygon></g></svg></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">A helper in Teams or on your website that answers questions from your own policies, docs and FAQs.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto"><span class="tag">Copilot Studio</span><span class="tag">Teams</span><span class="tag">Knowledge base</span><span class="tag">FAQs</span></div>
+</div></div><div style="display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 18px"><div class="svc" style="flex: 1 1 300px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Customer service setup</h3>
+<div style="width: 100%; max-width: 380px; margin: 0 auto"><svg viewBox="0 0 400 230" style="width: 100%; height: auto; display: block" fill="none" aria-hidden="true"><defs>
+<linearGradient id="cst" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#DBEAFE"></stop></linearGradient>
+<linearGradient id="csl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDBFE"></stop><stop offset="1" stop-color="#93C5FD"></stop></linearGradient>
+<linearGradient id="csr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"></stop><stop offset="1" stop-color="#BAE6FD"></stop></linearGradient>
+<linearGradient id="csa" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"></stop><stop offset="1" stop-color="#22D3EE"></stop></linearGradient>
+<linearGradient id="csal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB"></stop><stop offset="1" stop-color="#1D4ED8"></stop></linearGradient>
+<linearGradient id="csar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0EA5E9"></stop><stop offset="1" stop-color="#0284C7"></stop></linearGradient>
+<linearGradient id="cspt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7ED"></stop><stop offset="1" stop-color="#FED7AA"></stop></linearGradient>
+<linearGradient id="cspl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDBA74"></stop><stop offset="1" stop-color="#FB923C"></stop></linearGradient>
+<linearGradient id="cspr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FED7AA"></stop><stop offset="1" stop-color="#FDBA74"></stop></linearGradient>
+<linearGradient id="csp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EFF6FF"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+<linearGradient id="cspp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFEDD5"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+</defs><polygon points="205.0,74.2 370.0,165.0 205.0,255.8 40.0,165.0" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="4 5"></polygon><path d="M110 105 C150 100 170 120 196 140" stroke="#3B82F6" stroke-width="1.8" stroke-dasharray="5 5" fill="none" stroke-linecap="round"></path><path d="M110 150 C140 150 165 150 196 152" stroke="#F97316" stroke-width="1.8" stroke-dasharray="5 5" fill="none" stroke-linecap="round"></path><path d="M110 195 C150 195 170 180 196 165" stroke="#3B82F6" stroke-width="1.8" stroke-dasharray="5 5" fill="none" stroke-linecap="round"></path><g class="m-ch"><polygon points="61.0,105.0 85.0,118.2 85.0,125.2 61.0,112.0" fill="url(#csl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="85.0,118.2 109.0,105.0 109.0,112.0 85.0,125.2" fill="url(#csr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="85.0,91.8 109.0,105.0 85.0,118.2 61.0,105.0" fill="url(#cst)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><path d="M75 100 l10 6 l10 -6" stroke="#2563EB" stroke-width="1.8" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g><g class="m-ch" style="animation-delay:.35s"><polygon points="61.0,150.0 85.0,163.2 85.0,170.2 61.0,157.0" fill="url(#cspl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="85.0,163.2 109.0,150.0 109.0,157.0 85.0,170.2" fill="url(#cspr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="85.0,136.8 109.0,150.0 85.0,163.2 61.0,150.0" fill="url(#cspt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><circle cx="80" cy="149" r="2" fill="#EA580C"></circle><circle cx="86" cy="149" r="2" fill="#EA580C"></circle><circle cx="92" cy="149" r="2" fill="#EA580C"></circle></g><g class="m-ch" style="animation-delay:.7s"><polygon points="61.0,195.0 85.0,208.2 85.0,215.2 61.0,202.0" fill="url(#csal)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="85.0,208.2 109.0,195.0 109.0,202.0 85.0,215.2" fill="url(#csar)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="85.0,181.8 109.0,195.0 85.0,208.2 61.0,195.0" fill="url(#csa)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><path d="M80 190 q5 9 12 9" stroke="#FFFFFF" stroke-width="2.2" fill="none" stroke-linecap="round"></path></g><polygon points="192.0,170.0 262.0,208.5 262.0,218.5 192.0,180.0" fill="url(#csl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="262.0,208.5 332.0,170.0 332.0,180.0 262.0,218.5" fill="url(#csr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="262.0,131.5 332.0,170.0 262.0,208.5 192.0,170.0" fill="url(#cst)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="210.0,170.0 320.0,109.5 320.0,11.5 210.0,72.0" fill="url(#csp)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon><polygon points="216.6,88.0 313.4,34.7 313.4,21.0 216.6,74.3" fill="url(#csa)" opacity="1"></polygon><g class="m-row" style="animation-delay:0.0s"><polygon points="216.6,111.5 313.4,58.2 313.4,42.6 216.6,95.8" fill="#DBEAFE" opacity="1"></polygon></g><g class="m-row" style="animation-delay:0.4s"><polygon points="216.6,133.1 313.4,79.8 313.4,64.1 216.6,117.4" fill="#FED7AA" opacity="1"></polygon></g><g class="m-row" style="animation-delay:0.8s"><polygon points="216.6,154.6 313.4,101.4 313.4,85.7 216.6,138.9" fill="#E0F2FE" opacity="1"></polygon></g><g class="m-pop"><circle cx="325.0" cy="58.0" r="6" fill="#22C55E"></circle><path d="M322 58 l2.5 2.5 l4.5 -4.5" stroke="#FFFFFF" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></g></svg></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">Every customer email, chat and call in one place, with auto-replies and routing so nothing slips through the cracks.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto"><span class="tag">Gorgias</span><span class="tag">Shared inbox</span><span class="tag">Call routing</span><span class="tag">Auto-replies</span></div>
+</div><div class="svc" style="flex: 1 1 300px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Onboarding &amp; offboarding</h3>
+<div style="width: 100%; max-width: 380px; margin: 0 auto"><svg viewBox="0 0 400 230" style="width: 100%; height: auto; display: block" fill="none" aria-hidden="true"><defs>
+<linearGradient id="idt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#DBEAFE"></stop></linearGradient>
+<linearGradient id="idl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDBFE"></stop><stop offset="1" stop-color="#93C5FD"></stop></linearGradient>
+<linearGradient id="idr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"></stop><stop offset="1" stop-color="#BAE6FD"></stop></linearGradient>
+<linearGradient id="ida" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"></stop><stop offset="1" stop-color="#22D3EE"></stop></linearGradient>
+<linearGradient id="idal" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB"></stop><stop offset="1" stop-color="#1D4ED8"></stop></linearGradient>
+<linearGradient id="idar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0EA5E9"></stop><stop offset="1" stop-color="#0284C7"></stop></linearGradient>
+<linearGradient id="idpt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7ED"></stop><stop offset="1" stop-color="#FED7AA"></stop></linearGradient>
+<linearGradient id="idpl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDBA74"></stop><stop offset="1" stop-color="#FB923C"></stop></linearGradient>
+<linearGradient id="idpr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FED7AA"></stop><stop offset="1" stop-color="#FDBA74"></stop></linearGradient>
+<linearGradient id="idp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EFF6FF"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+<linearGradient id="idpp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFEDD5"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+</defs><polygon points="200.0,59.2 365.0,150.0 200.0,240.8 35.0,150.0" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="4 5"></polygon><polygon points="130.0,150.0 200.0,188.5 200.0,196.5 130.0,158.0" fill="url(#idl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="200.0,188.5 270.0,150.0 270.0,158.0 200.0,196.5" fill="url(#idr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="200.0,111.5 270.0,150.0 200.0,188.5 130.0,150.0" fill="url(#idt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="142.0,128.0 200.0,159.9 200.0,167.9 142.0,136.0" fill="url(#idl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="200.0,159.9 258.0,128.0 258.0,136.0 200.0,167.9" fill="url(#idr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="200.0,96.1 258.0,128.0 200.0,159.9 142.0,128.0" fill="url(#idt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><path d="M156.0 110.0 L92.0 98.0" stroke="#3B82F6" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" fill="none"></path><path d="M246.0 110.0 L308.0 98.0" stroke="#F97316" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" fill="none"></path><path d="M250.0 150.0 L310.0 182.0" stroke="#3B82F6" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" fill="none"></path><g class="m-hub"><polygon points="154.0,106.0 200.0,131.3 200.0,141.3 154.0,116.0" fill="url(#idal)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="200.0,131.3 246.0,106.0 246.0,116.0 200.0,141.3" fill="url(#idar)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="200.0,80.7 246.0,106.0 200.0,131.3 154.0,106.0" fill="url(#ida)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><circle cx="200" cy="94" r="9" fill="#FFFFFF"></circle><path d="M184 112 c3-10 29-10 32 0" stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round"></path></g><g class="m-sat" style="animation-delay:0.0s"><polygon points="44.0,95.0 70.0,109.3 70.0,117.3 44.0,103.0" fill="url(#idl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="70.0,109.3 96.0,95.0 96.0,103.0 70.0,117.3" fill="url(#idr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="70.0,80.7 96.0,95.0 70.0,109.3 44.0,95.0" fill="url(#idt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon></g><g class="m-sat" style="animation-delay:0.6s"><polygon points="304.0,95.0 330.0,109.3 330.0,117.3 304.0,103.0" fill="url(#idpl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="330.0,109.3 356.0,95.0 356.0,103.0 330.0,117.3" fill="url(#idpr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="330.0,80.7 356.0,95.0 330.0,109.3 304.0,95.0" fill="url(#idpt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon></g><g class="m-sat" style="animation-delay:1.2s"><polygon points="304.0,185.0 330.0,199.3 330.0,207.3 304.0,193.0" fill="url(#idl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="330.0,199.3 356.0,185.0 356.0,193.0 330.0,207.3" fill="url(#idr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="330.0,170.7 356.0,185.0 330.0,199.3 304.0,185.0" fill="url(#idt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon></g></svg></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">New hires get accounts, groups, licences and a laptop automatically. People who leave lose access the same day.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto"><span class="tag">Entra ID</span><span class="tag">HR sync</span><span class="tag">Dynamic groups</span><span class="tag">PowerShell</span></div>
+</div><div class="svc" style="flex: 1 1 300px; padding: 28px; display: flex; flex-direction: column; gap: 14px">
+<h3 style="margin: 0; font-size: 22px; font-weight: 600; letter-spacing: -0.01em">Devices &amp; security</h3>
+<div style="width: 100%; max-width: 380px; margin: 0 auto"><svg viewBox="0 0 400 230" style="width: 100%; height: auto; display: block" fill="none" aria-hidden="true"><defs>
+<linearGradient id="dvt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset="1" stop-color="#DBEAFE"></stop></linearGradient>
+<linearGradient id="dvl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#BFDBFE"></stop><stop offset="1" stop-color="#93C5FD"></stop></linearGradient>
+<linearGradient id="dvr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E0F2FE"></stop><stop offset="1" stop-color="#BAE6FD"></stop></linearGradient>
+<linearGradient id="dva" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#60A5FA"></stop><stop offset="1" stop-color="#22D3EE"></stop></linearGradient>
+<linearGradient id="dval" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563EB"></stop><stop offset="1" stop-color="#1D4ED8"></stop></linearGradient>
+<linearGradient id="dvar" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0EA5E9"></stop><stop offset="1" stop-color="#0284C7"></stop></linearGradient>
+<linearGradient id="dvpt" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFF7ED"></stop><stop offset="1" stop-color="#FED7AA"></stop></linearGradient>
+<linearGradient id="dvpl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FDBA74"></stop><stop offset="1" stop-color="#FB923C"></stop></linearGradient>
+<linearGradient id="dvpr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FED7AA"></stop><stop offset="1" stop-color="#FDBA74"></stop></linearGradient>
+<linearGradient id="dvp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#EFF6FF"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+<linearGradient id="dvpp" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#FFEDD5"></stop><stop offset="1" stop-color="#FFFFFF"></stop></linearGradient>
+</defs><polygon points="200.0,74.2 365.0,165.0 200.0,255.8 35.0,165.0" fill="none" stroke="#93C5FD" stroke-width="1.2" stroke-dasharray="4 5"></polygon><polygon points="98.0,170.0 170.0,209.6 170.0,215.6 98.0,176.0" fill="url(#dvl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="170.0,209.6 242.0,170.0 242.0,176.0 170.0,215.6" fill="url(#dvr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="170.0,130.4 242.0,170.0 170.0,209.6 98.0,170.0" fill="url(#dvt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="98.0,170.0 170.0,130.4 170.0,68.4 98.0,108.0" fill="url(#dvp)" stroke="#FFFFFF" stroke-width="1.2" stroke-linejoin="round"></polygon><g class="m-screen"><polygon points="103.8,160.6 164.2,127.4 164.2,77.8 103.8,111.0" fill="url(#dva)" opacity="0.9"></polygon></g><polygon points="260.0,150.0 290.0,166.5 290.0,171.5 260.0,155.0" fill="url(#dvpl)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="290.0,166.5 320.0,150.0 320.0,155.0 290.0,171.5" fill="url(#dvpr)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><polygon points="290.0,133.5 320.0,150.0 290.0,166.5 260.0,150.0" fill="url(#dvpt)" stroke="#FFFFFF" stroke-width="1" stroke-linejoin="round"></polygon><path d="M300.0 110.0 L290.0 135.0" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" fill="none"></path><path d="M280.0 95.0 L180.0 100.0" stroke="#2563EB" stroke-width="1.6" stroke-dasharray="4 4" stroke-linecap="round" fill="none"></path><g class="m-shield"><path d="M300 58 l22 8 v16 c0 14 -10 22 -22 26 c-12 -4 -22 -12 -22 -26 v-16 z" fill="url(#dva)" stroke="#FFFFFF" stroke-width="1.5"></path><path d="M291 82 l6 6 l12 -12" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"></path></g></svg></div>
+<p style="margin: 0; font-size: 15px; line-height: 1.6; color: #475569">Laptops, iPads and handhelds set up the same way every time, protected and managed from the cloud.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 7px; margin-top: auto"><span class="tag">Intune</span><span class="tag">Autopilot</span><span class="tag">MFA</span><span class="tag">Compliance</span></div>
+</div></div>
+</section>
+
+<section id="work" style="background: linear-gradient(180deg, #FFFFFF 0%, #F5F9FE 100%)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 40px 32px 100px">
+<h2 style="margin: 0 0 14px; font-size: 48px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em">Things I've built.</h2>
+<p style="margin: 0 0 48px; font-size: 18px; color: #475569; max-width: 640px">Running every day at a fast-growing retail brand.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 18px">
+
+<div class="card" style="flex: 1 1 540px; padding: 30px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; background: #FFFFFF">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600; color: #2563EB">AUTOMATION · INTEGRATION</span>
+<h3 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Workforce Sync</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">HR updates one system. Accounts, email groups and finance records follow automatically, three times a day. Built in-house instead of paying for a ~$4K/yr vendor add-on.</p>
+</div>
+<div style="flex: 1 1 240px; display: flex; flex-direction: column; gap: 10px">
+<div class="vig" style="padding: 14px; display: flex; align-items: center; justify-content: space-between"><span style="font-size: 13px; font-weight: 600">HR system</span><span style="font-size: 11px; color: #64748B">source of truth</span></div>
+<div style="display: flex; justify-content: center"><svg width="14" height="20" viewBox="0 0 14 20" fill="none" aria-hidden="true"><path d="M7 0v18M2 13l5 5 5-5" stroke="#93C5FD" stroke-width="2"></path></svg></div>
+<div style="display: flex; gap: 8px"><div class="vig" style="flex: 1; padding: 10px; font-size: 12px; text-align: center">Accounts</div><div class="vig" style="flex: 1; padding: 10px; font-size: 12px; text-align: center">Groups</div><div class="vig" style="flex: 1; padding: 10px; font-size: 12px; text-align: center">Finance</div></div>
+</div>
+</div>
+
+
+<div class="card" style="flex: 1 1 540px; padding: 30px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; background: #FFFFFF">
+<div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 14px">
+<span style="font-size: 13px; font-weight: 600; color: #2563EB">INTRANET · INTERNAL TOOL</span>
+<h3 style="margin: 0; font-size: 28px; font-weight: 600; letter-spacing: -0.02em">Company Hub</h3>
+<p style="margin: 0; font-size: 16px; line-height: 1.6; color: #475569">One front door for the whole company: news, calendar, policies, a live directory and forms that route to the right team. Zero extra licences.</p>
+</div>
+<div class="vig" style="flex: 1 1 240px; overflow: hidden; font-size: 11px">
+<div style="background: linear-gradient(135deg, #3B82F6, #22D3EE); color: #FFFFFF; padding: 16px; font-family: 'Inter Tight', sans-serif; font-size: 16px; font-weight: 600">Welcome to the new HQ</div>
+<div style="padding: 10px; display: flex; gap: 6px"><span style="flex: 1; background: #F1F5F9; border-radius: 6px; padding: 8px; text-align: center">Time off</span><span style="flex: 1; background: #F1F5F9; border-radius: 6px; padding: 8px; text-align: center">IT help</span><span style="flex: 1; background: #F1F5F9; border-radius: 6px; padding: 8px; text-align: center">Benefits</span></div>
+<div style="padding: 0 10px 12px; display: flex; flex-direction: column; gap: 6px; color: #475569"><div>• Spring line preview</div><div>• Open enrollment reminder</div></div>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section id="sound-familiar" style="background: linear-gradient(180deg, #F5F9FE 0%, #FDF4EC 70%, #FFFFFF 100%)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 100px 32px">
+<p style="margin: 0 0 12px; text-align: center; font-size: 15px; color: #64748B">Sound familiar?</p>
+<h2 style="margin: 0 0 56px; text-align: center; font-size: 48px; line-height: 1.1; font-weight: 600; letter-spacing: -0.03em">Two kinds of people call me.</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 28px">
+
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: baseline; gap: 12px"><span class="hand" style="font-size: 34px; color: #EA7A2A">"I've got a mess."</span></div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="position: relative; height: 92px">
+<div class="vig" style="position: absolute; left: 24px; right: 0; top: 0; padding: 10px 14px; font-size: 12px; color: #94A3B8">RE: RE: FW: Purchase request</div>
+<div class="vig" style="position: absolute; left: 12px; right: 12px; top: 22px; padding: 10px 14px; font-size: 12px; color: #64748B">RE: FW: Purchase request (approved?)</div>
+<div class="vig" style="position: absolute; left: 0; right: 24px; top: 46px; padding: 10px 14px; font-size: 13px; display: flex; justify-content: space-between"><span style="font-weight: 600">FW: Purchase request</span><span style="color: #F59E5B">$4,820</span></div>
+</div>
+<div><h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 600">Approvals lost in email.</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #64748B">Nobody knows who approved what, or if anyone did.</p></div>
+</div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px">
+<div class="vig" style="flex: 1 1 110px; padding: 10px 12px; font-size: 12px"><div style="color: #94A3B8">Spreadsheet</div><div style="font-weight: 600; margin-top: 2px">Sales Manager</div></div>
+<div class="vig" style="flex: 1 1 110px; padding: 10px 12px; font-size: 12px"><div style="color: #94A3B8">Email</div><div style="font-weight: 600; margin-top: 2px; color: #EF4444">Sales Associate</div></div>
+<div class="vig" style="flex: 1 1 110px; padding: 10px 12px; font-size: 12px"><div style="color: #94A3B8">Payroll</div><div style="font-weight: 600; margin-top: 2px; color: #EF4444">(blank)</div></div>
+</div>
+<div><h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 600">One person, three versions.</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #64748B">Every system says something different, and someone fixes them all by hand.</p></div>
+</div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px"><span class="vig" style="padding: 8px 12px">Final_v3_REAL.xlsx</span><span class="vig" style="padding: 8px 12px">Copy of Copy of Tracker</span><span class="vig" style="padding: 8px 12px">Ask Sarah</span></div>
+<div><h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 600">A spreadsheet held together with hope.</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #64748B">It works, until the one person who understands it goes on vacation.</p></div>
+</div>
+</div>
+
+<div style="flex: 1 1 520px; display: flex; flex-direction: column; gap: 16px">
+<div style="display: flex; align-items: baseline; gap: 12px"><span class="hand" style="font-size: 34px; color: #2563EB">"I've got an idea."</span></div>
+<div class="card nap-card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px; min-height: 200px; box-sizing: border-box">
+
+<div class="nap-txt"><h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 600">It lives on a napkin.</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #64748B">You can picture it perfectly. You just can't build it.</p></div><div class="napkin" aria-hidden="true"><svg viewBox="0 0 240 190" style="position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible" aria-hidden="true">
+<defs>
+<linearGradient id="npf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFFFFF"></stop><stop offset=".6" stop-color="#F8F6F1"></stop><stop offset="1" stop-color="#ECE8E0"></stop></linearGradient>
+<filter id="npb" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="4"></feGaussianBlur></filter>
+<filter id="npb2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1.6"></feGaussianBlur></filter>
+<clipPath id="npc"><path d="M16 26 C70 12 150 20 222 42 C214 74 226 118 218 160 C200 166 196 172 190 180 C130 178 70 182 20 172 C28 138 8 96 16 26 Z"></path></clipPath>
+</defs>
+<path d="M16 26 C70 12 150 20 222 42 C214 74 226 118 218 160 C200 166 196 172 190 180 C130 178 70 182 20 172 C28 138 8 96 16 26 Z" fill="url(#npf)" stroke="rgba(15,23,42,.16)" stroke-width="1"></path>
+<g clip-path="url(#npc)">
+<path d="M130 56 C160 46 190 52 222 60 C200 76 170 74 150 84 C172 94 148 106 118 100 C134 88 116 70 130 56 Z" fill="#D8D3C9" opacity=".55" filter="url(#npb)"></path>
+<path d="M16 156 C40 132 70 126 100 138 C126 148 150 160 196 168 C140 186 70 186 16 170 Z" fill="#D6D1C6" opacity=".6" filter="url(#npb)"></path>
+<path d="M22 50 C38 78 34 112 24 140" stroke="#CFC9BD" stroke-width="7" fill="none" opacity=".55" filter="url(#npb)"></path>
+<path d="M210 70 C200 100 206 128 212 150" stroke="#D2CCC1" stroke-width="6" fill="none" opacity=".5" filter="url(#npb)"></path>
+<path d="M60 30 C90 46 120 40 150 32" stroke="#FFFFFF" stroke-width="6" fill="none" opacity=".9" filter="url(#npb2)"></path>
+</g>
+<path d="M218 160 C206 158 196 166 190 180 C200 174 212 170 218 160 Z" fill="#DAD5CB" stroke="rgba(15,23,42,.16)" stroke-width="1"></path>
+</svg><span class="hand">a portal where clients upload files + see their status??</span></div>
+</div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div class="vig" style="padding: 12px 14px; font-size: 13px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; justify-content: space-between"><span style="color: #64748B">Agency quote</span><span style="font-weight: 600; text-decoration: line-through; color: #EF4444">$40,000</span></div>
+<div style="display: flex; justify-content: space-between"><span style="color: #64748B">Timeline</span><span style="font-weight: 600; text-decoration: line-through; color: #EF4444">6 months</span></div>
+</div>
+<div><h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 600">The quote made your jaw drop.</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #64748B">You don't need a giant agency. You need a working first version you can show people.</p></div>
+</div>
+<div class="card" style="padding: 22px; display: flex; flex-direction: column; gap: 14px">
+<div class="vig" style="padding: 12px 14px; display: flex; gap: 10px; align-items: flex-start"><div style="width: 30px; height: 30px; border-radius: 50%; background: linear-gradient(135deg, #93C5FD, #2563EB); flex: 0 0 30px"></div><div style="font-size: 13px"><div style="font-weight: 600">You <span style="font-weight: 400; color: #94A3B8">11:48 PM</span></div><div style="color: #475569; margin-top: 2px">ok but where do I even start?</div></div></div>
+<div><h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 600">No idea where to start.</h3><p style="margin: 0; font-size: 15px; line-height: 1.55; color: #64748B">That's the fun part. We figure out the simplest version that works, then build it.</p></div>
+</div>
+</div>
+</div>
+<p style="margin: 48px 0 0; text-align: center; font-size: 18px; color: #475569">Either way, the goal is the same: something that works.</p>
+</div>
+</section>
+
+<section id="about" style="max-width: 1200px; margin: 0 auto; padding: 0 32px 100px">
+<div class="card" style="padding: 48px; display: flex; flex-wrap: wrap; gap: 40px; align-items: center; background: linear-gradient(135deg, #FFFFFF 0%, #F5F9FE 100%)">
+<div style="flex: 0 0 120px; height: 120px; border-radius: 50%; background: linear-gradient(135deg, #8CC8F4, #F6D8BF); display: flex; align-items: center; justify-content: center; text-align: center"><span style="font-family: 'Inter Tight', sans-serif; font-size: 40px; font-weight: 600; color: #FFFFFF">NA</span></div>
+<div style="flex: 999 1 520px; min-width: 0">
+<h2 style="margin: 0 0 14px; font-size: 34px; font-weight: 600; letter-spacing: -0.025em">Hi, I'm Nick.</h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.7; color: #475569">For 20 years I kept horse racing's betting systems running on race day, when a minute of downtime costs real money. These days I build systems for a fast-growing apparel brand, and on nights and weekends I build things for people like you. I love the moment a clunky process or a napkin idea turns into something that just works.</p>
+</div>
+</div>
+</section>
+
+<section id="contact" style="background: linear-gradient(180deg, #FFFFFF 0%, #F6E3D3 45%, #8CC8F4 100%)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 110px 32px 120px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px">
+<span class="hand" style="font-size: 34px; color: #EA7A2A">so...</span>
+<h2 style="margin: 0; font-size: 56px; line-height: 1.05; font-weight: 600; letter-spacing: -0.035em; max-width: 820px">What are we building?</h2>
+<p style="margin: 0; font-size: 19px; color: #334155; max-width: 560px">Book a free 20-minute chat. You'll leave with an honest take on what's possible and roughly what it would take. Fixed price, written scope, no surprises.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 8px"><a href="https://calendly.com/ncaquilino/free-review" target="_blank" rel="noopener" onclick="if(window.Calendly){Calendly.initPopupWidget({url:'https://calendly.com/ncaquilino/free-review?hide_gdpr_banner=1&amp;primary_color=2563eb'});return false;}" style="text-decoration: none; background: #0F172A; color: #FFFFFF; padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 16px">Book a free chat</a><a href="https://www.linkedin.com/in/nicholasaquilino" style="text-decoration: none; background: rgba(255,255,255,.85); padding: 16px 28px; border-radius: 999px; font-weight: 600; font-size: 16px">LinkedIn</a></div>
+<p style="margin: 40px 0 0; font-size: 14px; color: #334155">© 2026 Nick Aquilino · New York, NY · <a href="mailto:ncaquilino@gmail.com" style="color: #334155">ncaquilino@gmail.com</a></p>
+</div>
+</section>
+
+</div>
+</body>
+</html>
